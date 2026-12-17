@@ -35,7 +35,8 @@ public static class DefaultExtensions
             http.AddServiceDiscovery();
         });
 
-        // Uncomment the following to restrict the allowed schemes for service discovery.
+        // Service discovery only resolves https endpoints. Services that expose only http
+        // will not resolve; remove this block (or add "http") if a service needs plain http.
         builder.Services.Configure<ServiceDiscoveryOptions>(options =>
         {
             options.AllowedSchemes = ["https"];
