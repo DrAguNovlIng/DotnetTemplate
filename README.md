@@ -6,7 +6,7 @@ Target framework: **net10.0** (see [Directory.Build.props](Directory.Build.props
 
 ## Central packages
 
-[Directory.Packages.props](Directory.Packages.props) pins versions for stacks used across repos: Aspire hosting (including SQL Server), EF Core, OpenTelemetry, xUnit v3, Shouldly, Testcontainers (including MsSql), and `Microsoft.AspNetCore.Mvc.Testing` for integration smoke tests.
+[Directory.Packages.props](Directory.Packages.props) pins versions only for packages the template's projects reference: Aspire hosting, OpenTelemetry, HTTP resilience, service discovery, and SonarAnalyzer. When a consuming repo adds EF Core, xUnit v3, Shouldly, Testcontainers or `Microsoft.AspNetCore.Mvc.Testing`, add a `PackageVersion` entry for it there.
 
 ## Conventions for code added in consuming repos
 
